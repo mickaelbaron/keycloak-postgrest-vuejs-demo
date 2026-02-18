@@ -1,0 +1,38 @@
+services:
+  server:
+    image: postgrest/postgrest:v14.4
+    ports:
+      - "3000:3000"
+    environment:
+      PGRST_LOG_LEVEL: "debug"
+      PGRST_SERVER_HOST: 0.0.0.0
+      PGRST_DB_URI: postgres://authenticator:mysecretpassword@db:5432/postgres
+      PGRST_OPENAPI_SERVER_PROXY_URI: http://127.0.0.1:3000
+      PGRST_DB_SCHEMA: api
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: '{"keys":[{"kid":"NxTIIxF5Z6U09tlPMw3AE7J5CXwKSnjHrXjY0h8m1lM","kty":"RSA","alg":"RSA-OAEP","use":"enc","x5c":["MIICnzCCAYcCBgGcSK5/ezANBgkqhkiG9w0BAQsFADATMREwDwYDVQQDDAhpbnRyYW5ldDAeFw0yNjAyMTAxNzUwMjFaFw0zNjAyMTAxNzUyMDFaMBMxETAPBgNVBAMMCGludHJhbmV0MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAn/+TaIxluApRRNJoRWpMm1GUgCoQVJPmRCHSPCvWq8XVO3y0hCEFFs2+zO6BbgPMr2HxzPe+WXpHash1Zk+3McEWKZnMvH37fgy5i0CPlQ7LPsx933IsVXbOrhwBoB4M3CourAR0scn/xTsyX2DG/wVNml4PdJCPeoc/17zRfTQaZZuNxqAMfrLg7fTLQHytw90uI0Lw6nLoyjqsSsSkd1GArJ9GJjHiw3jUo9bJmqYZYMQcsASjzpHJNhALbxOV0WcU6wzfRrXTD81hZYZ9+0Pdzd3wDFeooBczSW8DMB8UOYnk7vbpnCTetvoi87RURfrNsy7pzBtnKrUx1DsniQIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQBUPEMwFzRS5vOpT1KRvYwqOtP41gH4YGGYpX0hSypW65c65t7SvRmSUDJiiEQEOWrOJI52I++9+MH7VZHrbs4+/4h2mKivjh55WQTJVgl9tK8Xeva/KQR5TyA+t7W5asQkpCZKTHZNy4lcuVz/YnIbta110tO0RLLcKSX0w7KRoQN+MZphHEAi59/RfoTIGnVEZzDSonzZ5H/H4HusJf2MqLNgSnMDzo8BDdRdjbIaHVlElP0lEZRezHrs1sgrAi397upni5uldcDexV9k/isDkkTODO9DrlQA3YGNLcjuWNdeXGTJoIwEuii+CY3MMXyn3w3yLMVmQK5wxYBmXZ3m"],"x5t":"2tr8mcsAXUK3GJqM8DO_fFJEgvI","x5t#S256":"B69eD7GwLevo5c7O1wsIHcWparKZSECl0GKwA0Y6mmw","n":"n_-TaIxluApRRNJoRWpMm1GUgCoQVJPmRCHSPCvWq8XVO3y0hCEFFs2-zO6BbgPMr2HxzPe-WXpHash1Zk-3McEWKZnMvH37fgy5i0CPlQ7LPsx933IsVXbOrhwBoB4M3CourAR0scn_xTsyX2DG_wVNml4PdJCPeoc_17zRfTQaZZuNxqAMfrLg7fTLQHytw90uI0Lw6nLoyjqsSsSkd1GArJ9GJjHiw3jUo9bJmqYZYMQcsASjzpHJNhALbxOV0WcU6wzfRrXTD81hZYZ9-0Pdzd3wDFeooBczSW8DMB8UOYnk7vbpnCTetvoi87RURfrNsy7pzBtnKrUx1DsniQ","e":"AQAB"},{"kid":"5xUWPKBIG7L97WU1T9kiI5LHXSpJi2CeFzE0Ijzq2XM","kty":"RSA","alg":"RS256","use":"sig","x5c":["MIICnzCCAYcCBgGcSK5/KjANBgkqhkiG9w0BAQsFADATMREwDwYDVQQDDAhpbnRyYW5ldDAeFw0yNjAyMTAxNzUwMjFaFw0zNjAyMTAxNzUyMDFaMBMxETAPBgNVBAMMCGludHJhbmV0MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmQp5Q51zCuRJvjhFIe5GnUf69VvU/+UQ1yfiyuTjjoQI3ZzoFVz7coXCx8nDhIaQ0rIaE6yEuCLBz8xsDeqPG2BsZYKTL65K7n9dcb5izzV8lpz7h00FzORdLSjax2wlCDxuzQoB0zEjqo8G0CLUi9wysNrfdZVAuz5aqFgBNe+xyFFluMpq0j1v1+hOW2GJaG8+YTnJcQH60bP5vhPvs49N/uXBb8Qilt4yvg5rarMLRYiUu3e816RojZkMnqTAXS3kfwm40Tx7WfNKM9MzS30xtuVaO/pRPPL2QIQjrCgw5fo6LbT4SaZ/xptVvWXcrvjrz0GaFlHv4RfSJZ1FMQIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQBDzp5dVV7KVaPKoDou9anwXQLYfBxON3b3P5RMyzYWWTHdvwwAM5/7mD4hmrfuquOWcxWJUgJ8XvkuYVS6Zo6NSY4y6KxPVldOB76rFYL1KAfQvsvhf0lEs81wwpbmGgTs1TN1OiJyTMZv2QA5Nlfv/1yh9Y6Gh8MyGQEUfcBDD6PDTllpQb7lVfX+Ke6xRj+I8sphLH1ZG5J5ic7DOT3E4U6JDC41qTKl9x7CS8PQ1V9l2j34usY87tpukF5rmSxqGkaIikBhR+dbU0cWb7WN9UZPVV6y+J4m3sldx/QQoR5Uhbys+B/kb/C/g2nqVluKu6eAubs34SssPMkA9Nku"],"x5t":"c35JVtbCmyvSkrKR-1ZIEvygXV0","x5t#S256":"yrlXbbEJrFDEeE2W_mgW9wODvF11tL3hDYyFosR3-kY","n":"mQp5Q51zCuRJvjhFIe5GnUf69VvU_-UQ1yfiyuTjjoQI3ZzoFVz7coXCx8nDhIaQ0rIaE6yEuCLBz8xsDeqPG2BsZYKTL65K7n9dcb5izzV8lpz7h00FzORdLSjax2wlCDxuzQoB0zEjqo8G0CLUi9wysNrfdZVAuz5aqFgBNe-xyFFluMpq0j1v1-hOW2GJaG8-YTnJcQH60bP5vhPvs49N_uXBb8Qilt4yvg5rarMLRYiUu3e816RojZkMnqTAXS3kfwm40Tx7WfNKM9MzS30xtuVaO_pRPPL2QIQjrCgw5fo6LbT4SaZ_xptVvWXcrvjrz0GaFlHv4RfSJZ1FMQ","e":"AQAB"}]}'
+      PGRST_ROLE_CLAIM_KEY: ".resource_access.postgrest.roles[0]"
+    depends_on:
+      - db
+
+  db:
+    image: postgres:18
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: notused
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  keycloak:
+    image: keycloak/keycloak:26.5
+    container_name: keycloak
+    command: start-dev
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./keycloak_data:/opt/keycloak/data
